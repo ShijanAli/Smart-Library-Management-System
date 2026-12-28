@@ -7,7 +7,7 @@ const ARTWORK = {
     <path d="M118 175 46 247l72 72M182 175l72 72-72 72" fill="none" strokeWidth="34" />
   ),
   'computer-science': (
-    <g fill="none" strokeWidth="14" transform="translate(0 25)">
+    <g fill="none" strokeWidth="14" transform="translate(0 45)">
       <path d="M150 130v60M150 190l-80 70M150 190l80 70M70 260v60M230 260v60" />
       <g fill="currentColor">
         <circle cx="150" cy="130" r="24" />

@@ -12,7 +12,7 @@ import {
 } from '@/components/ui'
 import { ROUTES } from '@/config/routes'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
-import { formatDate } from '@/utils/format'
+import { formatBDT, formatDate } from '@/utils/format'
 import { getBookById, getCategoryById, getRelatedBooks, isAvailable } from '@/utils/books'
 
 export default function BookDetailsPage() {
@@ -32,6 +32,7 @@ export default function BookDetailsPage() {
     ['ISBN', book.isbn],
     ['Pages', book.pages],
     ['Language', book.language],
+    ['Book price', formatBDT(book.price)],
     ['Added to library', formatDate(book.addedAt)],
   ]
 
