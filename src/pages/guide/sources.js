@@ -1,14 +1,16 @@
-// Reads the real source code of the page files, so the guide can show it.
-// Nothing is copied by hand: edit a page and the guide shows the new code.
-const loaders = import.meta.glob('/src/pages/**/*Page.jsx', {
-  query: '?raw',
-  import: 'default',
-})
+// Reads the ready-made page code that members copy from the guide.
+// The code lives in ./code as text files (AboutPage.jsx.txt ...), NOT as real pages, so the
+// real page files in src/pages stay empty "not built yet" stubs until a member pastes the code.
+const loaders = import.meta.glob('./code/*.txt', { query: '?raw', import: 'default' })
 
 const cache = new Map()
 
-// Returns a promise of the file text. The same promise is reused, so React's use() can read it.
+// path = where the member pastes it, e.g. 'src/pages/about/AboutPage.jsx'.
+// Returns a promise of the code text. The same promise is reused, so React's use() can read it.
 export function loadSource(path) {
-  if (!cache.has(path)) cache.set(path, loaders[`/${path}`]())
+  if (!cache.has(path)) {
+    const file = path.slice(path.lastIndexOf('/') + 1)
+    cache.set(path, loaders[`./code/${file}.txt`]())
+  }
   return cache.get(path)
 }

@@ -1,5 +1,5 @@
 // Content of the Git Workflow Guide page (/guide).
-import { ROUTES } from '@/config/routes'
+import { bookPath, ROUTES } from '@/config/routes'
 import { TEAM } from '@/data/team'
 
 export const SETUP_ITEMS = [
@@ -210,15 +210,38 @@ export const TEAM_LEAD = {
 
 // Files that the form pages use. They are shared files that already exist in `stage`.
 const FORM_SHARED = ['src/hooks/useForm.js', 'src/utils/validators.js']
+const AUTH_SHARED = [
+  ...FORM_SHARED,
+  'src/components/common/GoogleSignIn.jsx',
+  'src/components/common/index.js',
+]
 
-// One tab per member. `path` must match a real file (the guide reads its source with import.meta.glob).
+// One tab per member. `path` is the page file the member pastes into. The code itself is the
+// text file src/pages/guide/code/<FileName>.txt (same file name as the page).
 const ASSIGNMENTS = [
+  {
+    memberId: 'shijan',
+    pages: [
+      { label: 'Home', route: ROUTES.home, path: 'src/pages/home/HomePage.jsx' },
+      {
+        label: 'Catalog',
+        route: ROUTES.catalog,
+        path: 'src/pages/catalog/CatalogPage.jsx',
+      },
+      {
+        label: 'Book Details',
+        route: bookPath('clean-code'),
+        path: 'src/pages/bookDetails/BookDetailsPage.jsx',
+      },
+    ],
+  },
   {
     memberId: 'sagarika',
     pages: [
       { label: 'About', route: ROUTES.about, path: 'src/pages/about/AboutPage.jsx' },
       {
         label: 'Contact',
+        route: ROUTES.contact,
         path: 'src/pages/contact/ContactPage.jsx',
         shared: FORM_SHARED,
       },
@@ -247,13 +270,13 @@ const ASSIGNMENTS = [
         label: 'Login',
         route: ROUTES.login,
         path: 'src/pages/auth/LoginPage.jsx',
-        shared: FORM_SHARED,
+        shared: AUTH_SHARED,
       },
       {
         label: 'Register',
         route: ROUTES.register,
         path: 'src/pages/auth/RegisterPage.jsx',
-        shared: FORM_SHARED,
+        shared: AUTH_SHARED,
       },
     ],
   },
