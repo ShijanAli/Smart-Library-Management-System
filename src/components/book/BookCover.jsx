@@ -84,7 +84,7 @@ export default function BookCover({ book, className }) {
         aria-hidden="true"
       />
       <div className="absolute inset-x-0 top-0 pt-[9cqw] pr-[7cqw] pl-[12cqw]">
-        <p className="font-display line-clamp-4 text-[10cqw] leading-[1.12] font-bold">
+        <p className="font-display line-clamp-4 pb-[2cqw] text-[10cqw] leading-[1.12] font-bold">
           {book.title}
         </p>
       </div>

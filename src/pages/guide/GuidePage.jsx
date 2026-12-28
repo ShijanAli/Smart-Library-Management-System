@@ -1,4 +1,11 @@
-import { Accordion, Card, Container, PageHeader, SectionHeader } from '@/components/ui'
+import {
+  Accordion,
+  Card,
+  Container,
+  CopyButton,
+  PageHeader,
+  SectionHeader,
+} from '@/components/ui'
 import {
   AFTER_PR,
   CHEAT_SHEET,
@@ -13,7 +20,6 @@ import {
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { cn } from '@/utils/cn'
 import CodeBlock from './CodeBlock'
-import CopyButton from './CopyButton'
 import MemberCode from './MemberCode'
 
 const TIP = 'border-gold bg-gold/10 rounded-lg border-l-4 px-4 py-2.5'

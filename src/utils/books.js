@@ -14,6 +14,15 @@ export const getRelatedBooks = (book, limit = 4) =>
     limit,
   )
 
+// Books to show under one book: same author first, then same subject, then the best rated.
+export const getSuggestedBooks = (book, limit = 6) => {
+  const closeness = (b) =>
+    b.author === book.author ? 2 : b.categoryId === book.categoryId ? 1 : 0
+  return BOOKS.filter((b) => b.id !== book.id)
+    .sort((a, b) => closeness(b) - closeness(a) || b.rating - a.rating)
+    .slice(0, limit)
+}
+
 export const sortByNewest = (books) =>
   [...books].sort((a, b) => new Date(b.addedAt) - new Date(a.addedAt))
 

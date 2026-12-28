@@ -1,8 +1,8 @@
 import { useRef } from 'react'
+import { BookTile } from '@/components/book'
 import { Button, EmptyState, Pagination } from '@/components/ui'
 import { useListMotion } from '@/hooks/useListMotion'
 import { usePagination } from '@/hooks/usePagination'
-import CatalogBook from './CatalogBook'
 
 const PAGE_SIZE = 18 // three full rows of six
 
@@ -45,7 +45,7 @@ export default function CatalogResults({ books, list, onReset, searchKey }) {
       >
         {pageItems.map((book) => (
           <li key={book.id} data-motion-id={book.id}>
-            <CatalogBook book={book} list={list} />
+            <BookTile book={book} list={list} />
           </li>
         ))}
       </ul>

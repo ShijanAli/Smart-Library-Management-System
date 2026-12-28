@@ -1,10 +1,8 @@
 import { useState } from 'react'
-import { SITE } from '@/config/site'
-import { FINE_RATE_BDT, LIBRARY_RULES } from '@/data/rules'
+import { FINE_RATE_BDT } from '@/data/rules'
 import { formatBDT, pluralize } from '@/utils/format'
+import { getDueDate, isClosedDay, longDate } from '@/utils/loan'
 
-const ruleValue = (id) => LIBRARY_RULES.find((r) => r.id === id).value
-const LOAN_DAYS = parseInt(ruleValue('period'), 10)
 const MAX_LATE_DAYS = 30
 
 const pad = (n) => String(n).padStart(2, '0')
@@ -12,21 +10,18 @@ const toInputValue = (d) =>
   `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 
 // Built from parts, because new Date('2026-12-29') would be read as UTC.
-function addDays(inputValue, days) {
+function fromInputValue(inputValue) {
   const [year, month, day] = inputValue.split('-').map(Number)
-  return new Date(year, month - 1, day + days)
+  return new Date(year, month - 1, day)
 }
-
-const longDate = (d) =>
-  d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
 
 // Pick a borrow date and see the due date; drag the slider to see what being late costs.
 export default function DueDatePlanner() {
   const [borrowed, setBorrowed] = useState(() => toInputValue(new Date()))
   const [lateDays, setLateDays] = useState(3)
 
-  const due = addDays(borrowed, LOAN_DAYS)
-  const dueOnClosedDay = due.getDay() === SITE.schedule.closedDay
+  const due = getDueDate(fromInputValue(borrowed))
+  const dueOnClosedDay = isClosedDay(due)
 
   return (
     <div className="text-ink rounded-lg bg-white">

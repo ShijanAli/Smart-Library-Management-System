@@ -1,4 +1,4 @@
-import CopyButton from './CopyButton'
+import { CopyButton } from '@/components/ui'
 
 // Terminal-style box: one line per command, plus a Copy button for all of them.
 export default function CodeBlock({ commands }) {

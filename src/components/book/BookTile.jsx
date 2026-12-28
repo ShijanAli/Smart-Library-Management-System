@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom'
 import { Star, Tablet } from 'lucide-react'
-import { BookCover } from '@/components/book'
 import { bookPath } from '@/config/routes'
 import { isAvailable } from '@/utils/books'
 import { cn } from '@/utils/cn'
 import { formatBDT } from '@/utils/format'
+import BookCover from './BookCover'
 
 const COVER_HOVER =
   'group-hover:shadow-lift transition duration-200 group-hover:-translate-y-1 motion-reduce:transition-none'
@@ -95,7 +95,8 @@ function ListBook({ book }) {
   )
 }
 
-export default function CatalogBook({ book, list = false }) {
+// Compact book for long lists. Default is a small card, `list` makes it one line.
+export default function BookTile({ book, list = false }) {
   return (
     <Link
       to={bookPath(book.id)}
