@@ -32,13 +32,13 @@ export default function MemberCode() {
             aria-controls="member-panel"
             onClick={() => setActiveId(item.memberId)}
             className={cn(
-              'rounded-xl border px-4 py-2 text-sm font-semibold transition-colors',
+              'rounded-xl border px-4 py-2 text-sm font-semibold capitalize transition-colors',
               item.memberId === activeId
                 ? 'bg-brand border-brand shadow-card text-white'
                 : 'border-line text-ink hover:border-brand bg-white',
             )}
           >
-            {item.name.split(' ')[0]}
+            {item.branch}
           </button>
         ))}
       </div>
