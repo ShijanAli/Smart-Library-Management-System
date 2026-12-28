@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+/*
+  DESIGN TOKENS - the ONLY place where colors, fonts and radii are defined.
+  Use them as Tailwind classes: bg-brand, text-ink, border-line, rounded-card, shadow-card ...
+  Never write a raw hex color inside a component.
+*/
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand: #2e2a8c;
+  --color-brand-dark: #221f6b;
+  --color-accent: #6348d6;
+  --color-gold: #f2a900;
+  --color-ink: #1b1b3a;
+  --color-muted: #64648a;
+  --color-line: #e3e2f1;
+  --color-tint: #ecebf8;
+  --color-surface: #fafafc;
+  --color-success: #15803d;
+  --color-danger: #dc2626;
+  --color-warning: #d97706;
+
+  --radius-card: 1rem;
+  --shadow-card: 0 1px 2px rgb(27 27 58 / 0.06), 0 8px 24px rgb(27 27 58 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(27 27 58 / 0.08), 0 16px 40px rgb(27 27 58 / 0.14);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-surface text-ink font-sans antialiased;
+  }
+  :focus-visible {
+    @apply outline-accent outline-2 outline-offset-2;
+  }
+}
