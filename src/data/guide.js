@@ -1,4 +1,6 @@
 // Content of the Git Workflow Guide page (/guide).
+import { ROUTES } from '@/config/routes'
+import { TEAM } from '@/data/team'
 
 export const SETUP_ITEMS = [
   { title: 'Git', text: 'Install from git-scm.com. Keep the default options.' },
@@ -71,7 +73,7 @@ export const STEPS = [
     title: 'Add your code and push it',
     blocks: [
       {
-        text: 'Install the packages and start the project. Write your page code inside your own page folder only (for example src/pages/catalog).',
+        text: 'Install the packages and start the project. Then open the "Your page code" section below, choose your tab and copy each file into the same path in your project. Edit inside your own page folder only.',
       },
       { commands: ['npm install', 'npm run dev'] },
       { text: 'When the page looks right, stop the server (Ctrl + C) and run:' },
@@ -205,3 +207,77 @@ export const TEAM_LEAD = {
   whatsapp: '+8801571261165',
   email: 'shijan135@gmail.com',
 }
+
+// Files that the form pages use. They are shared files that already exist in `stage`.
+const FORM_SHARED = ['src/hooks/useForm.js', 'src/utils/validators.js']
+
+// One tab per member. `path` must match a real file (the guide reads its source with import.meta.glob).
+const ASSIGNMENTS = [
+  {
+    memberId: 'sagarika',
+    pages: [
+      { label: 'About', route: ROUTES.about, path: 'src/pages/about/AboutPage.jsx' },
+      {
+        label: 'Contact',
+        path: 'src/pages/contact/ContactPage.jsx',
+        shared: FORM_SHARED,
+      },
+      { label: 'FAQ', route: ROUTES.faq, path: 'src/pages/faq/FaqPage.jsx' },
+    ],
+  },
+  {
+    memberId: 'aeishe',
+    pages: [
+      {
+        label: 'Categories',
+        route: ROUTES.categories,
+        path: 'src/pages/categories/CategoriesPage.jsx',
+      },
+      {
+        label: 'New Arrivals',
+        route: ROUTES.newArrivals,
+        path: 'src/pages/newArrivals/NewArrivalsPage.jsx',
+      },
+    ],
+  },
+  {
+    memberId: 'rifat',
+    pages: [
+      {
+        label: 'Login',
+        route: ROUTES.login,
+        path: 'src/pages/auth/LoginPage.jsx',
+        shared: FORM_SHARED,
+      },
+      {
+        label: 'Register',
+        route: ROUTES.register,
+        path: 'src/pages/auth/RegisterPage.jsx',
+        shared: FORM_SHARED,
+      },
+    ],
+  },
+  {
+    memberId: 'anik',
+    pages: [
+      {
+        label: 'Library Rules',
+        route: ROUTES.rules,
+        path: 'src/pages/rules/RulesPage.jsx',
+      },
+      { label: 'E-Books', route: ROUTES.ebooks, path: 'src/pages/ebooks/EbooksPage.jsx' },
+    ],
+  },
+]
+
+// Branch name = the member id (git checkout -b sagarika). Name and ID come from data/team.js.
+export const MEMBER_CODE = ASSIGNMENTS.map((item) => {
+  const member = TEAM.find((m) => m.id === item.memberId)
+  const labels = item.pages.map((page) => page.label.toLowerCase())
+  return {
+    ...item,
+    name: member.name,
+    branch: item.memberId,
+    commitMessage: `feat: add ${labels.join(', ')} ${labels.length > 1 ? 'pages' : 'page'}`,
+  }
+})

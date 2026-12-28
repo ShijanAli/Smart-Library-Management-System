@@ -20,7 +20,7 @@ function fallbackCopy(text) {
   return ok
 }
 
-export default function CopyButton({ text, dark = false, className }) {
+export default function CopyButton({ text, label = 'Copy', dark = false, className }) {
   const [status, setStatus] = useState('idle') // idle | copied | failed
 
   useEffect(() => {
@@ -56,7 +56,7 @@ export default function CopyButton({ text, dark = false, className }) {
       )}
     >
       <Icon className="size-3.5" aria-hidden="true" />
-      {status === 'idle' && 'Copy'}
+      {status === 'idle' && label}
       {status === 'copied' && 'Copied!'}
       {status === 'failed' && 'Copy failed'}
     </button>
