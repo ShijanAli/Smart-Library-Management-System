@@ -9,6 +9,8 @@ export const SITE = {
   address: 'Library Building, Southeast University, Dhaka, Bangladesh',
   year: new Date().getFullYear(),
   hours: 'Sat - Thu, 9:00 AM - 8:00 PM',
+  // The same hours as numbers, for the live "Open now" line. closedDay: 0 = Sunday ... 5 = Friday.
+  schedule: { closedDay: 5, opensAt: 9, closesAt: 20, timeZone: 'Asia/Dhaka' },
 }
 
 // Navbar AND Footer both read from here, so adding a page = one line.

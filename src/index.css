@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/inter';
+@import '@fontsource-variable/literata/opsz.css';
 
 /*
   DESIGN TOKENS - the ONLY place where colors, fonts and radii are defined.
@@ -8,6 +9,8 @@
 */
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  /* Literata was drawn for reading books on screens. Big headings and book covers only. */
+  --font-display: 'Literata Variable', Georgia, serif;
 
   --color-brand: #2e2a8c;
   --color-brand-dark: #221f6b;
