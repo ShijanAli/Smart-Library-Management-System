@@ -1,14 +1,6 @@
+import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
-import { BookGrid } from '@/components/book'
-import {
-  CategoryCard,
-  CtaBanner,
-  FeatureCard,
-  RuleCard,
-  SearchBar,
-} from '@/components/common'
-import { Button, Container, Section, SectionHeader, StatCard } from '@/components/ui'
+import { Button, Container, Section } from '@/components/ui'
 import { ROUTES } from '@/config/routes'
 import { SITE } from '@/config/site'
 import { BOOKS } from '@/data/books'
@@ -16,150 +8,152 @@ import { CATEGORIES } from '@/data/categories'
 import { FEATURES } from '@/data/features'
 import { LIBRARY_RULES } from '@/data/rules'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
-import { getEbooks, getNewArrivals, getTopRated } from '@/utils/books'
+import { getEbooks } from '@/utils/books'
+import Bookshelf from './Bookshelf'
+import DueDatePlanner from './DueDatePlanner'
+import HeroSearch from './HeroSearch'
+import NewArrivals from './NewArrivals'
+import OpenStatus from './OpenStatus'
+import ReaderPicks from './ReaderPicks'
+import SectionTitle from './SectionTitle'
+import SubjectIndex from './SubjectIndex'
 
-const POPULAR_SEARCHES = ['Clean Code', 'Algorithms', 'Database', 'Python']
+const POPULAR_SEARCHES = ['Clean Code', 'Algorithms', 'Database']
 
-const STATS = [
-  { value: BOOKS.length, label: 'Books in the catalog' },
-  { value: CATEGORIES.length, label: 'Subjects' },
-  { value: getEbooks().length, label: 'E-books to read online' },
-  { value: '14 days', label: 'Loan period' },
-]
-
-function ViewAll({ to }) {
-  return (
-    <Button to={to} variant="ghost" iconRight={ArrowRight}>
-      View all
-    </Button>
-  )
-}
+// The planner already shows the loan period and the fine, so list only the other rules.
+const OTHER_RULES = LIBRARY_RULES.filter((r) => !['period', 'fine'].includes(r.id))
 
 export default function HomePage() {
   useDocumentTitle('Home')
-  const navigate = useNavigate()
-
-  // The hero search sends the visitor to the catalog with the keyword already filled in.
-  const goToCatalog = (text) =>
-    navigate(
-      text.trim()
-        ? `${ROUTES.catalog}?q=${encodeURIComponent(text.trim())}`
-        : ROUTES.catalog,
-    )
 
   return (
     <>
-      <section className="bg-brand relative overflow-hidden text-white">
-        <div
-          className="bg-accent/50 pointer-events-none absolute -top-32 -right-20 size-96 rounded-full blur-3xl"
-          aria-hidden="true"
-        />
-        <div
-          className="bg-gold/20 pointer-events-none absolute -bottom-32 -left-20 size-80 rounded-full blur-3xl"
-          aria-hidden="true"
-        />
-        <Container className="relative py-16 text-center sm:py-24">
-          <p className="border-gold/50 text-gold inline-block rounded-full border px-3.5 py-1 text-xs font-bold tracking-widest uppercase">
-            {SITE.university} Library
-          </p>
-          <h1 className="mx-auto mt-5 max-w-3xl text-4xl leading-tight font-extrabold tracking-tight text-balance sm:text-6xl">
-            {SITE.tagline}
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg text-white/75">
-            Search the whole catalog, check live availability, reserve a title and read
-            e-books from any device.
-          </p>
-          <div className="mx-auto mt-8 max-w-2xl">
-            <SearchBar onSearch={goToCatalog} />
+      <section className="bg-brand text-white">
+        <Container className="grid grid-cols-1 items-end gap-8 pt-8 pb-4 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-16">
+          <div>
+            <h1 className="font-display max-w-3xl text-4xl leading-[1.08] font-bold tracking-tight text-balance sm:text-6xl">
+              Find the book before you walk to the library
+            </h1>
+            <div className="mt-7">
+              <HeroSearch />
+            </div>
+            <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-white/75">
+              Popular:
+              {POPULAR_SEARCHES.map((term) => (
+                <Link
+                  key={term}
+                  to={`${ROUTES.catalog}?q=${encodeURIComponent(term)}`}
+                  className="hover:text-gold focus-visible:outline-gold text-white underline decoration-white/40 underline-offset-4"
+                >
+                  {term}
+                </Link>
+              ))}
+            </p>
           </div>
-          <p className="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm text-white/70">
-            Popular:
-            {POPULAR_SEARCHES.map((term) => (
-              <button
-                key={term}
-                type="button"
-                onClick={() => goToCatalog(term)}
-                className="rounded-full border border-white/25 px-3 py-1 transition-colors hover:bg-white/10"
-              >
-                {term}
-              </button>
-            ))}
-          </p>
+          <div className="border-t border-white/25 pt-5 lg:mb-1">
+            <OpenStatus />
+            <p className="mt-2 text-white/75">{SITE.address}</p>
+            <p className="mt-4 text-white/75">
+              {BOOKS.length} titles in {CATEGORIES.length} subjects, {getEbooks().length}{' '}
+              of them readable online.
+            </p>
+          </div>
         </Container>
+        <Bookshelf />
       </section>
 
-      <Container className="relative -mt-8">
-        <div className="rounded-card border-line shadow-lift grid grid-cols-2 gap-6 border bg-white px-6 py-7 lg:grid-cols-4">
-          {STATS.map((stat) => (
-            <StatCard key={stat.label} {...stat} />
-          ))}
-        </div>
-      </Container>
-
-      <Section>
-        <SectionHeader
-          eyebrow="Browse by subject"
-          title="Find your next read"
-          description="Pick a category to see every book on that shelf."
-          action={<ViewAll to={ROUTES.categories} />}
+      <Section className="bg-white">
+        <SectionTitle
+          title="Browse by subject"
+          link={{ label: 'All categories', to: ROUTES.categories }}
         />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {CATEGORIES.map((category) => (
-            <CategoryCard key={category.id} category={category} />
-          ))}
-        </div>
+        <SubjectIndex />
       </Section>
 
-      <Section tone="tint">
-        <SectionHeader
-          eyebrow="Just added"
-          title="New arrivals"
-          action={<ViewAll to={ROUTES.newArrivals} />}
+      <Section className="bg-white pt-0 sm:pt-0">
+        <SectionTitle
+          title="New on the shelf"
+          link={{ label: 'All new arrivals', to: ROUTES.newArrivals }}
         />
-        <BookGrid books={getNewArrivals(4)} />
+        <NewArrivals />
       </Section>
 
-      <Section>
-        <SectionHeader
-          eyebrow="Reader favourites"
-          title="Top rated books"
-          action={<ViewAll to={ROUTES.catalog} />}
+      <Section className="bg-tint">
+        <SectionTitle
+          title="What readers rate highest"
+          link={{ label: 'Full catalog', to: ROUTES.catalog }}
         />
-        <BookGrid books={getTopRated(4)} />
+        <ReaderPicks />
       </Section>
 
-      <Section tone="tint">
-        <SectionHeader
-          align="center"
-          eyebrow="Why Smart Library"
-          title="Everything you need, online"
-          description="No more walking to the library just to find out a book is borrowed."
-        />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map((feature) => (
-            <FeatureCard key={feature.id} {...feature} />
-          ))}
-        </div>
-      </Section>
-
-      <Section>
-        <SectionHeader
-          eyebrow="Know the rules"
-          title="Borrowing at a glance"
-          action={
-            <Button to={ROUTES.rules} variant="ghost" iconRight={ArrowRight}>
-              All rules
-            </Button>
-          }
-        />
-        <div className="grid gap-4 md:grid-cols-3">
-          {LIBRARY_RULES.slice(0, 3).map((rule) => (
-            <RuleCard key={rule.id} {...rule} />
-          ))}
+      <Section tone="dark">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <h2 className="font-display text-3xl leading-tight font-bold tracking-tight text-balance sm:text-[2.75rem]">
+              Know your due date before you borrow
+            </h2>
+            <dl className="mt-8">
+              {OTHER_RULES.map((rule) => (
+                <div
+                  key={rule.id}
+                  className="flex items-baseline justify-between gap-6 border-t border-white/20 py-3.5"
+                >
+                  <dt>
+                    <span className="font-semibold">{rule.title}</span>
+                    <span className="block text-sm text-white/75">{rule.note}</span>
+                  </dt>
+                  <dd className="font-display text-gold shrink-0 text-2xl font-bold">
+                    {rule.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <Link
+              to={ROUTES.rules}
+              className="decoration-gold focus-visible:outline-gold mt-5 inline-flex items-center gap-2 py-2 font-semibold underline decoration-2 underline-offset-8"
+            >
+              Read all the rules
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <DueDatePlanner />
         </div>
       </Section>
 
-      <CtaBanner />
+      <Section className="bg-gold">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+          <div>
+            <h2 className="font-display text-4xl leading-[1.08] font-bold tracking-tight text-balance sm:text-5xl">
+              Browse freely. Sign up when you want to borrow.
+            </h2>
+            <p className="mt-5 text-lg">
+              Anyone can search the catalog. A free account lets you borrow, reserve and
+              read e-books.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button to={ROUTES.register} size="lg" className="rounded-lg">
+                Create account
+              </Button>
+              <Button
+                to={ROUTES.login}
+                variant="outline"
+                size="lg"
+                className="border-ink hover:bg-ink rounded-lg bg-transparent hover:text-white"
+              >
+                Log in
+              </Button>
+            </div>
+          </div>
+          <ul className="grid gap-x-10 sm:grid-cols-2">
+            {FEATURES.map((f) => (
+              <li key={f.id} className="border-ink/30 border-t py-5">
+                <h3 className="text-lg font-bold">{f.title}</h3>
+                <p className="mt-1">{f.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
     </>
   )
 }
