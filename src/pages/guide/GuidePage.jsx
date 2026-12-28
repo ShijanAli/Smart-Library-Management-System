@@ -14,6 +14,7 @@ import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { cn } from '@/utils/cn'
 import CodeBlock from './CodeBlock'
 import CopyButton from './CopyButton'
+import MemberCode from './MemberCode'
 
 const TIP = 'border-gold bg-gold/10 rounded-lg border-l-4 px-4 py-2.5'
 
@@ -137,6 +138,15 @@ export default function GuidePage() {
               </Card>
             ))}
           </div>
+        </section>
+
+        <section id="your-code" className="scroll-mt-24">
+          <SectionHeader
+            eyebrow="Your pages"
+            title="Your page code"
+            description="Choose your name. Copy each file into your project, then push it from your own GitHub account."
+          />
+          <MemberCode />
         </section>
 
         <section>

@@ -13,7 +13,10 @@ export default function Breadcrumbs({ items, light = false }) {
       className={`flex flex-wrap items-center gap-1.5 text-sm ${light ? 'text-white/70' : 'text-muted'}`}
     >
       {all.map((item, i) => (
-        <span key={`${item.to ?? 'current'}-${item.label}-${i}`} className="flex items-center gap-1.5">
+        <span
+          key={`${item.to ?? 'current'}-${item.label}-${i}`}
+          className="flex items-center gap-1.5"
+        >
           {i > 0 && <ChevronRight className="size-3.5" aria-hidden="true" />}
           {item.to ? (
             <Link to={item.to} className="hover:underline">
