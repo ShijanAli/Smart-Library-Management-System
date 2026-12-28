@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Library: Git Workflow Guide</title>
+<meta name="claude:search" content="A step-by-step Git workflow guide for a five-person university team: clone the repo, switch to the stage branch, pull, create a personal branch, push code and open a pull request. Every command block has a Copy button. Dark indigo and gold design with a cheat sheet and troubleshooting section. Also called a Git cheat sheet or team onboarding guide.">
+<style>
+:root{--brand:#2e2a8c;--brand2:#221f6b;--accent:#6348d6;--gold:#f2a900;--ink:#1b1b3a;--muted:#64648a;--line:#e3e2f1;--tint:#ecebf8;--bg:#fafafc;--ok:#15803d;--bad:#dc2626}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--brand2),var(--brand) 55%,#4b36b8);color:#fff;padding:64px 0 96px}
+.hero::before{content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;background:rgba(99,72,214,.55);filter:blur(10px)}
+.hero::after{content:"";position:absolute;left:-80px;bottom:-160px;width:300px;height:300px;border-radius:50%;background:rgba(242,169,0,.18)}
+.hero .wrap{position:relative;z-index:1}
+.kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(242,169,0,.5);border-radius:99px;padding:5px 14px}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.1;margin:20px 0 12px;letter-spacing:-.02em}
+.hero p{max-width:560px;color:rgba(255,255,255,.78);font-size:18px;margin:0}
+.flow{position:relative;z-index:2;margin-top:-52px}
+.flow .wrap{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.flow-item{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 6px;text-decoration:none;color:var(--ink);font-weight:600;font-size:13px;text-align:center;box-shadow:0 8px 24px rgba(27,27,58,.1);transition:transform .2s}
+.flow-item:hover{transform:translateY(-3px)}
+.flow-item span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:800}
+@media(max-width:640px){.flow .wrap{grid-template-columns:repeat(3,1fr)}}
+</style>
+<header class="hero"><div class="wrap"><span class="kicker">Group 01 · CSE 346.2</span><h1>Git Workflow Guide</h1><p>Six steps to get your page from your computer into the Smart Library project.</p></div></header>
+<nav class="flow" aria-label="Steps"><div class="wrap"><a class="flow-item" href="#step-1"><span>1</span>Clone</a><a class="flow-item" href="#step-2"><span>2</span>Stage</a><a class="flow-item" href="#step-3"><span>3</span>Pull</a><a class="flow-item" href="#step-4"><span>4</span>Branch</a><a class="flow-item" href="#step-5"><span>5</span>Push</a><a class="flow-item" href="#step-6"><span>6</span>Pull Request</a></div></nav>
+
+<style>
+section{padding:56px 0 0}
+h2{font-size:28px;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 24px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:0 1px 2px rgba(27,27,58,.05),0 8px 24px rgba(27,27,58,.05)}
+.card h4{margin:0 0 4px;font-size:16px}.card p{margin:0;color:var(--muted)}
+.setup{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px}
+.setup li{display:grid;grid-template-columns:200px 1fr;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.setup span{color:var(--muted)}
+@media(max-width:560px){.setup li{grid-template-columns:1fr}}
+.code{margin:12px 0;border-radius:14px;overflow:hidden;background:var(--ink);box-shadow:0 10px 30px rgba(27,27,58,.25)}
+.code-bar{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#14142b;border-bottom:1px solid rgba(255,255,255,.06)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.lab{flex:1;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.copy{cursor:pointer;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;border-radius:8px;padding:5px 12px;font:600 12px Inter,system-ui,sans-serif;transition:background .15s}
+.copy:hover{background:rgba(255,255,255,.2)}.copy.done{background:var(--ok);border-color:var(--ok)}
+.copy.sm{color:var(--brand);background:var(--tint);border-color:var(--line)}.copy.sm:hover{background:var(--line)}.copy.sm.done{color:#fff}
+pre{margin:0;padding:14px 16px;overflow-x:auto;font:13.5px/1.75 "JetBrains Mono","Roboto Mono",ui-monospace,Menlo,Consolas,monospace;color:#e8e6ff}
+.ln{display:block;white-space:pre}.ln::before{content:"$ ";color:var(--gold);user-select:none}
+.step{display:flex;gap:18px;margin-bottom:22px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 1px 2px rgba(27,27,58,.05),0 12px 32px rgba(27,27,58,.06)}
+.badge{flex:none;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--gold),#ffc93c);color:var(--ink);font-weight:800;font-size:22px;display:grid;place-items:center;box-shadow:0 6px 14px rgba(242,169,0,.4)}
+.step-body{min-width:0;flex:1}.step h3{margin:2px 0 6px;font-size:20px}.step p{margin:6px 0;color:var(--muted)}
+.tip{background:#fff8e1;border-left:4px solid var(--gold);border-radius:8px;padding:10px 14px;color:var(--ink)!important}
+.chk{margin:10px 0 0;padding-left:22px;color:var(--muted)}.chk li{margin:6px 0}
+@media(max-width:560px){.step{padding:16px;gap:10px;flex-direction:column}}
+</style>
+<main class="wrap">
+<section id="setup"><div class="eyebrow">Do this once</div><h2>Before you start</h2><p class="sub">Five things to set up. After this you never repeat it.</p>
+<ul class="setup"><li><b>Git</b><span>Install from git-scm.com. Keep the default options.</span></li><li><b>Node.js</b><span>Install the LTS version from nodejs.org.</span></li><li><b>VS Code</b><span>Install from code.visualstudio.com.</span></li><li><b>GitHub account</b><span>Create a free account and send your username to Shijan.</span></li><li><b>Accept the invitation</b><span>Shijan adds you to the repository. Open your email and click Accept invitation.</span></li></ul>
+<p class="sub" style="margin-bottom:0">Then tell Git who you are:</p><div class="code"><div class="code-bar"><span class="dots"><i></i><i></i><i></i></span><span class="lab">Terminal</span><button class="copy" type="button" data-copy="git config --global user.name &quot;Your Name&quot;
+git config --global user.email &quot;you@example.com&quot;">Copy</button></div><pre><span class="ln">git config --global user.name &quot;Your Name&quot;</span><span class="ln">git config --global user.email &quot;you@example.com&quot;</span></pre></div>
+<p class="tip" style="margin:0;background:#fff8e1;border-left:4px solid var(--gold);border-radius:8px;padding:10px 14px"><b>Tip:</b> Use the same email as your GitHub account.</p></section>
+
+<section id="steps"><div class="eyebrow">The workflow</div><h2>The 6 steps</h2><p class="sub">Follow them in order, every time you start working. Use the Copy button, then paste in your terminal.</p>
+<article class="step" id="step-1"><div class="badge">1</div><div class="step-body"><h3>Clone the repository</h3><p>Open a terminal in the folder where you keep your projects, then run:</p><div class="code"><div class="code-bar"><span class="dots"><i></i><i></i><i></i></span><span class="lab">Terminal</span><button class="copy" type="button" data-copy="git clone https://github.com/ShijanAli/Smart-Library-Management-System.git
+cd Smart-Library-Management-System">Copy</button></div><pre><span class="ln">git clone https://github.com/ShijanAli/Smart-Library-Management-System.git</span><span class="ln">cd Smart-Library-Management-System</span></pre></div><p>The first time, GitHub may ask you to sign in. Sign in with your GitHub account in the browser window. If the terminal asks for a password, use a Personal Access Token instead.</p></div></article><article class="step" id="step-2"><div class="badge">2</div><div class="step-body"><h3>Go to the stage branch</h3><p>You should see: Switched to branch &#x27;stage&#x27;.</p><div class="code"><div class="code-bar"><span class="dots"><i></i><i></i><i></i></span><span class="lab">Terminal</span><button class="copy" type="button" data-copy="git checkout stage">Copy</button></div><pre><span class="ln">git checkout stage</span></pre></div></div></article><article class="step" id="step-3"><div class="badge">3</div><div class="step-body"><h3>Pull the latest code</h3><p>Do this every time before you create a new branch. It gives you your teammates&#x27; newest code.</p><div class="code"><div class="code-bar"><span class="dots"><i></i><i></i><i></i></span><span class="lab">Terminal</span><button class="copy" type="button" data-copy="git pull">Copy</button></div><pre><span class="ln">git pull</span></pre></div></div></article><article class="step" id="step-4"><div class="badge">4</div><div class="step-body"><h3>Create your own branch</h3><p>Use your own first name in small letters, with no spaces. Replace sagarika with your name.</p><div class="code"><div class="code-bar"><span class="dots"><i></i><i></i><i></i></span><span class="lab">Terminal</span><button class="copy" type="button" data-copy="git checkout -b sagarika">Copy</button></div><pre><span class="ln">git checkout -b sagarika</span></pre></div><p>Check with git branch. The star (*) must be next to your name.</p></div></article><article class="step" id="step-5"><div class="badge">5</div><div class="step-body"><h3>Add your code and push it</h3><p>Install the packages and start the project. Write your page code inside your own page folder only (for example src/pages/catalog).</p><div class="code"><div class="code-bar"><span class="dots"><i></i><i></i><i></i></span><span class="lab">Terminal</span><button class="copy" type="button" data-copy="npm install
+npm run dev">Copy</button></div><pre><span class="ln">npm install</span><span class="ln">npm run dev</span></pre></div><p>When the page looks right, stop the server (Ctrl + C) and run:</p><div class="code"><div class="code-bar"><span class="dots"><i></i><i></i><i></i></span><span class="lab">Terminal</span><button class="copy" type="button" data-copy="npm run format
+npm run check
+git add .
+git commit -m &quot;feat: add catalog page&quot;
+git push origin sagarika">Copy</button></div><pre><span class="ln">npm run format</span><span class="ln">npm run check</span><span class="ln">git add .</span><span class="ln">git commit -m &quot;feat: add catalog page&quot;</span><span class="ln">git push origin sagarika</span></pre></div><p class="tip"><b>Tip:</b> Use the same branch name as in Step 4. Start the commit message with feat: for a new page or fix: for a bug fix.</p></div></article><article class="step" id="step-6"><div class="badge">6</div><div class="step-body"><h3>Send a Merge Request (Pull Request)</h3><p>On GitHub a merge request is called a Pull Request.</p><ol class="chk"><li>Open the repository on GitHub and click the yellow Compare and pull request button. (Or open the Pull requests tab and click New pull request.)</li><li>Check the branches: base must be stage, compare must be your own branch.</li><li>Write a clear title, for example: Add catalog page.</li><li>Fill the checklist and add one screenshot of your page.</li><li>Click Create pull request.</li><li>Message Shijan in the group: PR is ready, your name, page name.</li></ol></div></article></section>
+
+<section><div class="eyebrow">What next</div><h2>After you send the Pull Request</h2><p class="sub">Shijan will check your code.</p><div style="display:grid;gap:12px"><div class="card"><h4>Shijan merges your PR</h4><p>Done. Go to Step 2 and pull before you start new work.</p></div><div class="card"><h4>Shijan asks for changes</h4><p>Fix the code on the same branch. Run git add ., git commit -m &quot;fix: ...&quot; and git push. The PR updates by itself. Do not open a new PR.</p></div><div class="card"><h4>GitHub shows a conflict</h4><p>Do not panic. Send Shijan a screenshot. Do not try to fix it alone.</p></div></div></section>
+
+<style>
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:640px){.rules{grid-template-columns:1fr}}
+.rule{border-radius:18px;padding:20px 22px;background:#fff;border:1px solid var(--line);border-top:5px solid var(--ok)}.rule.bad{border-top-color:var(--bad)}
+.rule h4{margin:0 0 10px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--ok)}.rule.bad h4{color:var(--bad)}
+.rule ul{margin:0;padding-left:20px}.rule li{margin:7px 0}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}tr:last-child td{border-bottom:0}tr:nth-child(even) td{background:var(--bg)}
+td.r{text-align:right;width:1%}code{font:13px "JetBrains Mono","Roboto Mono",ui-monospace,Menlo,Consolas,monospace;background:var(--tint);color:var(--brand);padding:3px 8px;border-radius:6px;white-space:nowrap}
+@media(max-width:560px){code{white-space:normal;overflow-wrap:anywhere}td{padding:10px}}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:0 16px}
+summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}summary::after{content:"+";color:var(--accent);font-size:20px;line-height:1}
+details[open] summary::after{content:"\2212"}details p{margin:0 0 14px;color:var(--muted)}
+.contact{margin:56px 0 64px;border-radius:24px;background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;padding:32px;position:relative;overflow:hidden}
+.contact::after{content:"";position:absolute;right:-60px;bottom:-90px;width:220px;height:220px;border-radius:50%;background:rgba(99,72,214,.6)}
+.contact h2{color:#fff}.contact p{margin:4px 0;color:rgba(255,255,255,.8);position:relative;z-index:1}.contact b{color:#fff}
+</style>
+<section><div class="eyebrow">Team rules</div><h2>Golden rules</h2><p class="sub">These keep the project clean and free of merge conflicts.</p>
+<div class="rules"><div class="rule"><h4>Do</h4><ul><li>Push only to your own branch.</li><li>Edit files only inside your own page folder.</li><li>Use the shared components. Open /ui-kit in the browser to see them.</li><li>Use theme classes like bg-brand and text-muted.</li><li>Run npm run check before every push.</li><li>Commit small and often. Pull from stage before new work.</li></ul></div><div class="rule bad"><h4>Do not</h4><ul><li>Never push to main or stage.</li><li>Do not touch components, config, data, hooks, utils, layouts or routes. Ask Shijan.</li><li>Do not copy and paste UI.</li><li>Do not write colors like #2e2a8c in your code.</li><li>Do not upload the node_modules folder.</li><li>Do not open a second PR for the same page.</li></ul></div></div></section>
+
+<section><div class="eyebrow">Quick reference</div><h2>Command cheat sheet</h2><p class="sub">Replace your-name with your own branch name.</p>
+<table><tbody><tr><td><code>git status</code></td><td>Shows which files you changed</td><td class="r"><button class="copy sm" type="button" data-copy="git status">Copy</button></td></tr><tr><td><code>git branch</code></td><td>Shows your branches. The star is your current branch</td><td class="r"><button class="copy sm" type="button" data-copy="git branch">Copy</button></td></tr><tr><td><code>git checkout stage</code></td><td>Moves to the stage branch</td><td class="r"><button class="copy sm" type="button" data-copy="git checkout stage">Copy</button></td></tr><tr><td><code>git pull</code></td><td>Downloads the latest code</td><td class="r"><button class="copy sm" type="button" data-copy="git pull">Copy</button></td></tr><tr><td><code>git checkout -b your-name</code></td><td>Creates and opens your own branch</td><td class="r"><button class="copy sm" type="button" data-copy="git checkout -b your-name">Copy</button></td></tr><tr><td><code>git add .</code></td><td>Selects all your changes for the commit</td><td class="r"><button class="copy sm" type="button" data-copy="git add .">Copy</button></td></tr><tr><td><code>git commit -m &quot;feat: message&quot;</code></td><td>Saves your changes with a message</td><td class="r"><button class="copy sm" type="button" data-copy="git commit -m &quot;feat: message&quot;">Copy</button></td></tr><tr><td><code>git push origin your-name</code></td><td>Uploads your branch to GitHub</td><td class="r"><button class="copy sm" type="button" data-copy="git push origin your-name">Copy</button></td></tr></tbody></table></section>
+
+<section><div class="eyebrow">Help</div><h2>Common problems</h2><p class="sub">Tap a problem to see the fix.</p><details><summary>Permission denied or repository not found</summary><p>You did not accept the invitation yet, or Shijan did not add your GitHub username. Check your email and tell Shijan.</p></details><details><summary>Authentication failed when pushing</summary><p>Sign in again with your GitHub account, or use a Personal Access Token instead of your password.</p></details><details><summary>error: pathspec &#x27;stage&#x27; did not match</summary><p>Run git fetch first, then git checkout stage again.</p></details><details><summary>I pushed to the wrong branch</summary><p>Do not try to fix it yourself. Message Shijan right away.</p></details><details><summary>I forgot to pull before creating my branch</summary><p>Run git checkout stage, git pull, then git checkout your-name and git merge stage.</p></details><details><summary>npm run check shows errors</summary><p>Read the message, fix the file it names, run the command again. Ask in the group if you are stuck.</p></details><details><summary>My page does not open in the browser</summary><p>Check that the terminal running npm run dev is still open. Then open http://localhost:5173.</p></details><details><summary>Port 5173 is already in use</summary><p>Close the old terminal that runs the project, or press Ctrl + C in it.</p></details></section>
+
+<div class="contact"><h2>Stuck at any step?</h2><p>Do not wait. Send a screenshot of your terminal to the team lead.</p><p style="margin-top:14px"><b>Md Shijan Ali</b> (Team Lead)</p><p>WhatsApp: +8801571261165</p><p>Email: shijan135@gmail.com</p></div>
+</main>
+<script>
+function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
+document.addEventListener('click',async ev=>{
+  const b=ev.target.closest('.copy');if(!b)return;
+  const text=b.dataset.copy;let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true}catch(e){ok=fallbackCopy(text)}
+  const old=b.textContent;b.textContent=ok?'Copied!':'Press Ctrl+C';b.classList.toggle('done',ok);
+  setTimeout(()=>{b.textContent=old;b.classList.remove('done')},1600);
+});
+</script></body></html>

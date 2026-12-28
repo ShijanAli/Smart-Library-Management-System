@@ -11,6 +11,7 @@ import CategoriesPage from '@/pages/categories/CategoriesPage'
 import ContactPage from '@/pages/contact/ContactPage'
 import EbooksPage from '@/pages/ebooks/EbooksPage'
 import FaqPage from '@/pages/faq/FaqPage'
+import GuidePage from '@/pages/guide/GuidePage'
 import HomePage from '@/pages/home/HomePage'
 import NewArrivalsPage from '@/pages/newArrivals/NewArrivalsPage'
 import NotFoundPage from '@/pages/notFound/NotFoundPage'
@@ -33,6 +34,7 @@ export default function AppRoutes() {
         <Route path={ROUTES.faq} element={<FaqPage />} />
         <Route path={ROUTES.rules} element={<RulesPage />} />
         <Route path={ROUTES.uiKit} element={<UiKitPage />} />
+        <Route path={ROUTES.guide} element={<GuidePage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
       <Route element={<AuthLayout />}>

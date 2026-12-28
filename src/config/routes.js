@@ -14,6 +14,7 @@ export const ROUTES = {
   login: '/login',
   register: '/register',
   uiKit: '/ui-kit',
+  guide: '/guide',
 }
 
 export const bookPath = (bookId) => `/catalog/${bookId}`
