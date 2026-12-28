@@ -1,5 +1,5 @@
 import { Suspense, use } from 'react'
-import CopyButton from './CopyButton'
+import { CopyButton } from '@/components/ui'
 import { loadSource } from './sources'
 
 function Code({ path }) {
