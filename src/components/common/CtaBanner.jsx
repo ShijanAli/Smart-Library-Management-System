@@ -11,14 +11,12 @@ export default function CtaBanner({
   return (
     <section className="py-14 sm:py-20">
       <Container>
-        <div className="bg-brand relative overflow-hidden rounded-3xl px-6 py-12 text-center text-white sm:px-12">
-          <div
-            className="bg-accent/50 pointer-events-none absolute -right-10 -bottom-20 size-64 rounded-full blur-2xl"
-            aria-hidden="true"
-          />
-          <h2 className="relative text-2xl font-bold sm:text-3xl">{title}</h2>
-          <p className="relative mx-auto mt-3 max-w-xl text-white/75">{text}</p>
-          <div className="relative mt-7 flex flex-wrap justify-center gap-3">
+        <div className="bg-brand flex flex-col gap-7 rounded-2xl px-6 py-10 text-white sm:px-12 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-xl">
+            <h2 className="font-display text-3xl font-bold text-balance">{title}</h2>
+            <p className="mt-2 text-white/75">{text}</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
             <Button to={primary.to} variant="gold" size="lg">
               {primary.label}
             </Button>

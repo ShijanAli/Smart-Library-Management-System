@@ -1,28 +1,44 @@
 import Container from './Container'
 import Breadcrumbs from './Breadcrumbs'
 
-// The dark title band at the top of every inner page.
-//   <PageHeader title="Catalog" description="..." breadcrumbs={[{ label: 'Catalog' }]} />
-export default function PageHeader({ title, description, breadcrumbs = [], children }) {
+// The title area at the top of every inner page. `stats` shows a few numbers on the right.
+//   <PageHeader title="Catalog" description="..." breadcrumbs={[{ label: 'Catalog' }]}
+//     stats={[{ label: 'Titles', value: 12 }]} />
+export default function PageHeader({
+  title,
+  description,
+  breadcrumbs = [],
+  stats,
+  children,
+}) {
   return (
-    <header className="bg-brand relative overflow-hidden text-white">
-      <div
-        className="bg-accent/50 pointer-events-none absolute -top-24 -right-16 size-72 rounded-full blur-2xl"
-        aria-hidden="true"
-      />
-      <Container className="relative py-12 sm:py-16">
-        {breadcrumbs.length > 0 && (
-          <div className="mb-4">
-            <Breadcrumbs items={breadcrumbs} light />
+    <header className="border-line border-b bg-white">
+      <Container className="py-10 sm:py-14">
+        {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
+        <div className="mt-6 flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
+          <div className="max-w-xl">
+            <h1 className="font-display text-4xl leading-tight font-bold tracking-tight text-balance sm:text-5xl">
+              {title}
+            </h1>
+            {description && <p className="text-muted mt-3 text-lg">{description}</p>}
+            {children && <div className="mt-6">{children}</div>}
           </div>
-        )}
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
-        {description && (
-          <p className="mt-3 max-w-2xl text-base text-white/75 sm:text-lg">
-            {description}
-          </p>
-        )}
-        {children && <div className="mt-6">{children}</div>}
+          {stats && (
+            <dl className="divide-line grid w-full grid-cols-2 gap-y-5 sm:flex sm:w-auto sm:divide-x">
+              {stats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="flex flex-col-reverse sm:px-7 sm:first:pl-0 sm:last:pr-0"
+                >
+                  <dt className="text-muted text-sm">{stat.label}</dt>
+                  <dd className="font-display text-brand text-3xl font-bold">
+                    {stat.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </div>
       </Container>
     </header>
   )

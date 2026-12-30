@@ -1,6 +1,6 @@
 import { cn } from '@/utils/cn'
 
-// Small colored label + big title + optional text + optional right-side action.
+// Small colored label + big serif title + optional text + optional right-side action.
 export default function SectionHeader({
   eyebrow,
   title,
@@ -22,14 +22,16 @@ export default function SectionHeader({
         {eyebrow && (
           <p
             className={cn(
-              'mb-2 text-sm font-semibold tracking-wide uppercase',
+              'mb-2 text-sm font-semibold',
               light ? 'text-gold' : 'text-accent',
             )}
           >
             {eyebrow}
           </p>
         )}
-        <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
+        <h2 className="font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+          {title}
+        </h2>
         {description && (
           <p className={cn('mt-3 text-base', light ? 'text-white/75' : 'text-muted')}>
             {description}
