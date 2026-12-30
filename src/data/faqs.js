@@ -3,7 +3,7 @@ export const FAQS = [
     id: 'faq-1',
     question: 'Do I need an account to browse books?',
     answer:
-      'No. Anyone can search the catalog and see book details. You need to log in only to borrow, reserve or read e-books.',
+      'No. Anyone can search the catalog and see book details. You can also preview the first 5 pages of any e-book. You need to log in only to borrow, reserve or read a full e-book.',
   },
   {
     id: 'faq-2',

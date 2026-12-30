@@ -73,7 +73,7 @@ export default function GuidePage() {
         description="Six steps to get your page from your computer into the Smart Library project."
         breadcrumbs={[{ label: 'Git Guide' }]}
       >
-        <span className="border-gold/50 text-gold inline-block rounded-full border px-3.5 py-1 text-xs font-bold tracking-widest uppercase">
+        <span className="border-gold text-brand inline-block rounded-full border px-3.5 py-1 text-xs font-bold tracking-widest uppercase">
           Group 01 · CSE 346.2
         </span>
       </PageHeader>

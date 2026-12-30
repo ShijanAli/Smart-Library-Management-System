@@ -1,37 +1,26 @@
-import { CalendarClock, LogIn, Tablet } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { BookGrid } from '@/components/book'
 import { SearchBar } from '@/components/common'
-import {
-  Button,
-  Card,
-  Container,
-  IconBox,
-  PageHeader,
-  Pagination,
-  Select,
-} from '@/components/ui'
+import { Button, Container, PageHeader, Pagination, Select } from '@/components/ui'
 import { ROUTES } from '@/config/routes'
 import { CATEGORIES } from '@/data/categories'
 import { useBookFilters } from '@/hooks/useBookFilters'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { usePagination } from '@/hooks/usePagination'
+import { getEbooks } from '@/utils/books'
 import { pluralize } from '@/utils/format'
 
 const CATEGORY_OPTIONS = CATEGORIES.map((c) => ({ value: c.id, label: c.name }))
 
 const HOW_IT_WORKS = [
-  { icon: LogIn, title: 'Log in', text: 'Sign in with your university account.' },
-  {
-    icon: Tablet,
-    title: 'Request the e-book',
-    text: 'Open a book and press Read e-book.',
-  },
-  {
-    icon: CalendarClock,
-    title: 'Read for 7 days',
-    text: 'Read online from any device until the access ends.',
-  },
+  { title: 'Preview for free', text: 'Read the first 5 pages without an account.' },
+  { title: 'Log in', text: 'Sign in with your university account to continue.' },
+  { title: 'Read for 7 days', text: 'Read online from any device until access ends.' },
+]
+
+const STATS = [
+  { label: 'E-books', value: getEbooks().length },
+  { label: 'Days per loan', value: 7 },
 ]
 
 export default function EbooksPage() {
@@ -40,30 +29,31 @@ export default function EbooksPage() {
   const { filters, setFilter, reset, results } = useBookFilters({
     base: { ebookOnly: true },
   })
-  const { pageItems, page, setPage, totalPages } = usePagination(results, 8)
+  const { pageItems, page, setPage, totalPages } = usePagination(results, 12)
 
   return (
     <>
       <PageHeader
-        title="E-Books"
-        description="Read online for 7 days"
+        title="Read online"
+        description="Preview any e-book free, then borrow it to read the rest."
         breadcrumbs={[{ label: 'E-Books' }]}
+        stats={STATS}
       />
 
       <Container className="space-y-12 py-10">
-        <div className="grid gap-4 md:grid-cols-3">
-          {HOW_IT_WORKS.map(({ icon, title, text }, index) => (
-            <Card key={title} className="flex items-start gap-4">
-              <IconBox icon={icon} tone="gold" size="sm" />
+        <ol className="border-ink grid gap-x-8 gap-y-6 border-t-2 pt-6 md:grid-cols-3">
+          {HOW_IT_WORKS.map(({ title, text }, index) => (
+            <li key={title} className="flex gap-4">
+              <span className="font-display text-accent text-4xl leading-none font-bold">
+                {index + 1}
+              </span>
               <div>
-                <p className="font-semibold">
-                  {index + 1}. {title}
-                </p>
-                <p className="text-muted mt-0.5 text-sm">{text}</p>
+                <p className="font-semibold">{title}</p>
+                <p className="text-muted mt-1 text-sm">{text}</p>
               </div>
-            </Card>
+            </li>
           ))}
-        </div>
+        </ol>
 
         <section>
           <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-center">
@@ -89,6 +79,7 @@ export default function EbooksPage() {
             available
           </p>
           <BookGrid
+            compact
             books={pageItems}
             emptyAction={
               <Button variant="outline" onClick={reset}>
@@ -100,11 +91,11 @@ export default function EbooksPage() {
         </section>
 
         <p className="text-muted text-center text-sm">
-          Want to read one?{' '}
+          Want the full book?{' '}
           <Link to={ROUTES.login} className="text-brand font-semibold hover:underline">
             Log in
           </Link>{' '}
-          first.
+          to borrow it.
         </p>
       </Container>
     </>

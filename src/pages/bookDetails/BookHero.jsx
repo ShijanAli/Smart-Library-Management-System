@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import { Star } from 'lucide-react'
-import { BookCover } from '@/components/book'
+import { ArrowDown, Star } from 'lucide-react'
+import { BookCover, BookPreview } from '@/components/book'
 import { Breadcrumbs, Container } from '@/components/ui'
 import { catalogByCategoryPath, ROUTES } from '@/config/routes'
 import { getCategoryById } from '@/utils/books'
@@ -37,6 +37,24 @@ export default function BookHero({ book }) {
               aria-hidden="true"
             />
             <BookCover book={book} className="shadow-lift" />
+            {book.hasEbook && (
+              <BookPreview book={book}>
+                {(open) => (
+                  // Covers the whole book, so clicking the cover opens the preview too.
+                  <button
+                    type="button"
+                    lang="bn"
+                    onClick={open}
+                    className="focus-visible:outline-gold absolute inset-0 flex cursor-pointer items-start justify-end"
+                  >
+                    <span className="bg-gold text-ink shadow-lift -mt-3 -mr-3 flex items-center gap-1 rounded-full px-3.5 py-1.5 text-sm font-bold">
+                      একটু পড়ে দেখুন
+                      <ArrowDown className="size-4" aria-hidden="true" />
+                    </span>
+                  </button>
+                )}
+              </BookPreview>
+            )}
           </div>
 
           <div>

@@ -1,5 +1,6 @@
 import { BookCheck, BookmarkPlus, Tablet } from 'lucide-react'
 import { Button, CopyButton } from '@/components/ui'
+import { BookPreview } from '@/components/book'
 import { ROUTES } from '@/config/routes'
 import { cn } from '@/utils/cn'
 import { isAvailable } from '@/utils/books'
@@ -63,7 +64,7 @@ export default function BorrowPanel({ book }) {
         )}
       </p>
 
-      {/* Guests can look but not borrow, so every action asks them to log in. */}
+      {/* Guests can preview an e-book, but borrowing asks them to log in. */}
       <div className="mt-5 grid gap-2.5">
         {available ? (
           <Button to={ROUTES.login} size="lg" icon={BookCheck} className="rounded-lg">
@@ -81,20 +82,24 @@ export default function BorrowPanel({ book }) {
           </Button>
         )}
         {book.hasEbook && (
-          <Button
-            to={ROUTES.login}
-            size="lg"
-            variant="outline"
-            icon={Tablet}
-            className="rounded-lg"
-          >
-            Read e-book ({ruleValue('ebook')})
-          </Button>
+          <BookPreview book={book}>
+            {(open) => (
+              <Button
+                size="lg"
+                variant="outline"
+                icon={Tablet}
+                className="rounded-lg"
+                onClick={open}
+              >
+                Read free preview
+              </Button>
+            )}
+          </BookPreview>
         )}
       </div>
 
       <div className="mt-4 flex items-center justify-between gap-3">
-        <p className="text-muted text-sm">You need to log in first.</p>
+        <p className="text-muted text-sm">Borrowing needs a login.</p>
         <CopyButton text={window.location.href} label="Copy link" className="h-9" />
       </div>
     </aside>

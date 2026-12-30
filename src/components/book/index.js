@@ -1,5 +1,6 @@
 export { default as AvailabilityBadge } from './AvailabilityBadge'
 export { default as BookCard } from './BookCard'
+export { default as BookPreview } from './BookPreview'
 export { default as BookCover } from './BookCover'
 export { default as BookFilters } from './BookFilters'
 export { default as BookGrid } from './BookGrid'
